@@ -47,7 +47,7 @@ sb-brightness)
   theme="^c${gray1}^^b${yellow}^"
   ;;
 sb-gpu)
-  theme="^c${gray1}^^b${green}^"
+  theme="^c${gray1}^^b${orange}^"
   ;;
 sb-cpu)
   theme="^c${gray1}^^b${green}^"

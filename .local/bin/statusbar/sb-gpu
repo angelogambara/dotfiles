@@ -38,9 +38,9 @@ get_amdgpu() {
 
     # Display with theme
     if [ ! -f "$GPU_DETAILS_FILE" ]; then
-      echo "$theme  $util  $vram_used  $temp  $volt $reset"
+      echo "$theme  $vram_used  $temp $reset"
     else
-      echo "$theme  $util  $vram_used $reset"
+      echo "$theme  $util  $vram_used  $temp  $volt $reset"
     fi
   done
 }

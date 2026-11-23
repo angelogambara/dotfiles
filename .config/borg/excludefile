@@ -2,23 +2,32 @@
 # Home
 # ########
 
+# WARNING: To reduce backup size, I reserved myself the decision to exclude by
+# default large applications, such as browsers, games and common user paths.
+# You really should back them up separately with a different strategy, but if
+# you want to use borg, I won't stop you.
+
 # --- USER DIRECTORIES ---
 /home/*/Downloads
 /home/*/Music
 /home/*/Pictures
 /home/*/Videos
+/home/*/Games
 /home/*/ISOs
 /home/*/ROMs
+/home/*/VMs
 /home/*/ani-cli
 /home/*/gallery-dl
 /home/*/yt-dlp
 
 # --- DOWNLOADS & DATA ---
+/home/*/.config/heroic/tools/proton
 /home/*/.local/share/PrismLauncher
 /home/*/.local/share/Steam
 /home/*/.local/share/fonts
 /home/*/.local/share/go
 /home/*/.local/share/icons
+/home/*/.local/share/lutris
 /home/*/.local/share/nvim
 /home/*/.local/share/rustup
 /home/*/.local/share/umu
@@ -30,7 +39,6 @@
 /home/**/Brave-Browser
 
 # --- FLATPAKS ---
-/home/*/.config/heroic
 /home/*/.var
 
 # --- USER CACHE ---
@@ -54,6 +62,8 @@
 /usr/lib/jvm
 /usr/lib/libLLVM.so*
 /usr/lib/libclang*
+/usr/lib/llvm
+/usr/lib/signal-desktop
 
 # --- FONTS & ICON PACKS ---
 /usr/share/doc/*
