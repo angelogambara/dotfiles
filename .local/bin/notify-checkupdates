@@ -104,18 +104,18 @@ case "$ID" in
 "arch")
   UPDATES="$(checkupdates --nocolor)"
   UPDATE_CMD='update_archlinux'
-  UPDATES_COUNT=$(printf "%s" "${UPDATES}" | wc -l)
   ;;
 "void")
   UPDATES="$(xbps-install -Mun | sed 's/-[0-9].*//')"
   UPDATE_CMD='update_voidlinux'
-  UPDATES_COUNT=$(printf "%s" "$((UPDATES+1))" | wc -l)
   ;;
 *)
   echo >&2 "Error: Unsupported distro"
   exit 1
   ;;
 esac
+
+UPDATES_COUNT=$(($(printf "%s" "$UPDATES" | wc -l) + 1))
 
 # Update if any
 if [ "$UPDATES_COUNT" -gt 0 ]; then
