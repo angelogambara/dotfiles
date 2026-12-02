@@ -1,0 +1,17 @@
+#!/bin/sh
+# Script to mount Google Drive using rclone/FUSE faster.
+
+MOUNT_POINT="$HOME/gdrive"
+REMOTE="gdrive:"
+
+# Ensure the mount directory exists
+mkdir -p "$MOUNT_POINT"
+
+# Check if the directory is empty (unmounted or empty remote)
+if [ -z "$(ls -A "$MOUNT_POINT")" ]; then
+  # Mount the remote in the background and detach process
+  nohup rclone mount "$REMOTE" "$MOUNT_POINT" >/dev/null 2>&1 &
+else
+  # Unmount when files are present
+  fusermount -u "$MOUNT_POINT"
+fi

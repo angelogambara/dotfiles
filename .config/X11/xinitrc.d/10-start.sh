@@ -5,12 +5,13 @@
 # =========================
 
 # Set your apps here
-export BROWSER=firefox
+export BROWSER=librewolf
 export STATUSBAR=dwmblocks
 export TERMINAL=st
 
 # List of programs to autostart
 AUTOSTART="
+/usr/libexec/polkit-mate-authentication-agent-1
 dunst
 dwmblocks
 notify-checkupdates

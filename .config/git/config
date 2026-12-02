@@ -47,5 +47,5 @@
     gpgsign = true
 
 [user]
-    email = angelogambaradev@noreply.codeberg.org
+    email = angelo@angelogambaradev
     name = Angelo Gambara

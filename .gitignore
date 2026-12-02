@@ -1,7 +1,9 @@
 .config/QtProject.conf
 .config/Signal
+.config/Unknown Organization
 .config/btop
 .config/composer
+.config/davinci_helper
 .config/dconf
 .config/dolphin-emu
 .config/fcitx
@@ -12,16 +14,16 @@
 .config/htop
 .config/ibus
 .config/keepassxc
+.config/librewolf
 .config/melonDS
 .config/mgba
 .config/mozc
 .config/mozilla
 .config/pulse
 .config/qBittorrent
-.config/qalculate/
+.config/pupgui
 .config/rclone
 .config/xarchiver
-.config/xfce4
 
 # Currently migrating
 .config/nvim

@@ -2,38 +2,25 @@
 <actions>
 <action>
 	<icon>utilities-terminal</icon>
-	<name>Open Alacritty Here</name>
-	<submenu></submenu>
-	<unique-id>1791224020618368-1</unique-id>
-	<command>WORKDIR_SET=1 alacritty --working-directory %f</command>
-	<description></description>
-	<range></range>
-	<patterns>*</patterns>
-	<startup-notify/>
-	<directories/>
-</action>
-<action>
-	<icon>utilities-terminal</icon>
-	<name>Open Foot Here</name>
-	<submenu></submenu>
-	<unique-id>1791192698718781-1</unique-id>
-	<command>WORKDIR_SET=1 foot -D %f</command>
-	<description></description>
-	<range></range>
-	<patterns>*</patterns>
-	<startup-notify/>
-	<directories/>
-</action>
-<action>
-	<icon>utilities-terminal</icon>
 	<name>Open ST Here</name>
 	<submenu></submenu>
-	<unique-id>1770155595383931-1</unique-id>
-	<command>WORKDIR_SET=1 st -d %f</command>
-	<description></description>
+	<unique-id>dwm-titus-open-terminal-here</unique-id>
+	<command>st -d %f</command>
+	<description>Open ST in this directory</description>
 	<range></range>
 	<patterns>*</patterns>
 	<startup-notify/>
+	<directories/>
+</action>
+<action>
+	<icon>foot</icon>
+	<name>Open Foot Here</name>
+	<submenu></submenu>
+	<unique-id>1796220626893172-1</unique-id>
+	<command>WORKDIR_SET=1 foot -D %f</command>
+	<description>Open Foot in this directory</description>
+	<range>*</range>
+	<patterns>*</patterns>
 	<directories/>
 </action>
 </actions>

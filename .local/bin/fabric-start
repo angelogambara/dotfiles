@@ -1,0 +1,48 @@
+#!/bin/sh
+# Launch Fabric Minecraft server safely.
+
+PREFIX="$HOME/.local"
+FABRIC_JAR="$PREFIX/opt/fabric-server/fabric-server-mc.1.21.11-loader.0.20.1-launcher.1.1.2.jar"
+FABRIC_SERVER_DIR="$PREFIX/srv/minecraft/forever-world"
+
+# Ensure dir exists
+mkdir -p "$FABRIC_SERVER_DIR"
+cd "$FABRIC_SERVER_DIR"
+
+# Check for write permission
+if [ ! -w "$FABRIC_SERVER_DIR" ]; then
+    echo >&2 "$0: $FABRIC_SERVER_DIR: No write permission"
+    exit 1
+fi
+
+# Check if fabric.jar exists and readable
+if [ ! -r "$FABRIC_JAR" ]; then
+    echo >&2 "$0: $FABRIC_JAR: No such file installed"
+    exit 1
+fi
+
+# Start the JVM and Fabric with arguments for Dell OptiPlex 5070:
+# - -Xms = -Xmx: The heap never resizes mid-game, which avoids stutters. These
+# are the most important pair.
+# - G1GC with a 130 ms pause target: G1 is the right collector at this heap
+# size on a shared 6-core CPU.
+# - The three G1… flags: Minecraft allocates short-lived objects constantly. A
+# larger young generation keeps those cheap to collect, and 8M regions suit a
+# heap this size.
+# - ParallelRefProcEnabled: This speeds up reference processing, which matters
+# for mod-heavy heaps.
+# - DisableExplicitGC: This stops mods or plugins from forcing full GCs.
+# - AlwaysPreTouch: This commits the memory at startup so the first minutes of
+# play aren't janky.
+java \
+-Xms4G -Xmx4G \
+-XX:+UseG1GC \
+-XX:+UnlockExperimentalVMOptions \
+-XX:MaxGCPauseMillis=130 \
+-XX:G1NewSizePercent=30 \
+-XX:G1MaxNewSizePercent=40 \
+-XX:G1HeapRegionSize=8M \
+-XX:+ParallelRefProcEnabled \
+-XX:+DisableExplicitGC \
+-XX:+AlwaysPreTouch \
+-jar "$FABRIC_JAR" nogui

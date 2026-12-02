@@ -1,10 +1,8 @@
 #!/bin/sh
 # Get the geometry of a selected region.
 
-. ~/.cache/rswal/colors.sh
-
 ALPHA=0.5
-COLOR="$(get_color 12)"
+COLOR="#d79921"
 
 hex_to_rgb() {
     color="$(echo "${1#?}" | tr '[:lower:]' '[:upper:]')"
