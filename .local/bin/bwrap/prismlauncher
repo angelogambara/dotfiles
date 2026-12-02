@@ -34,16 +34,16 @@ fi
 # ########
 
 # Equivalent of %APPDATA%
-XDG_DATA_FALLBACK="${XDG_DATA_HOME:-$HOME/.local/share}"
+# XDG_DATA_FALLBACK="${XDG_DATA_HOME:-$HOME/.local/share}"
 
 # Persistent isolated HOME for Prism Launcher
-PRISMLAUNCHER_HOME="$XDG_DATA_FALLBACK/bwrap/prismlauncher"
+# PRISMLAUNCHER_HOME="$XDG_DATA_FALLBACK/bwrap/prismlauncher"
 
 # Configuration inside sandbox
 # PRISMLAUNCHER_CONFIG="$XDG_DATA_FALLBACK/bwrap/prismlauncher/.config/prismlauncher"
 
 # Ensure the path is created all the way
-mkdir -p "$PRISMLAUNCHER_HOME"
+# mkdir -p "$PRISMLAUNCHER_HOME"
 
 # ########
 # Tempdir
@@ -80,8 +80,8 @@ BWRAP_ARGS=(
     --bind /tmp /tmp
 
     # Prism Launcher sandbox
-    --bind "$PRISMLAUNCHER_HOME" "$HOME"
-    --setenv HOME "$HOME"
+    # --bind "$PRISMLAUNCHER_HOME" "$HOME"
+    # --setenv HOME "$HOME"
 
     # Prism Launcher in-memory config
     # --bind "$PRISMLAUNCHER_CONFIG" "$HOME/.config/prismlauncher"
@@ -223,7 +223,7 @@ BWRAP_ARGS+=(--setenv SDL_JOYSTICK_DISABLE_UDEV 1)
 # ########
 
 # Bind Games directory if exists on the host
-[ -d "$HOME/Games" ] && BWRAP_ARGS+=(--bind "$HOME/Games" "$HOME/Games")
+[ -d "$XDG_DATA_HOME/PrismLauncher" ] && BWRAP_ARGS+=(--bind "$XDG_DATA_HOME/PrismLauncher" "$XDG_DATA_HOME/PrismLauncher")
 
 # Bind any parent directory of Prism Launcher arguments
 # for nds in "$@"; do

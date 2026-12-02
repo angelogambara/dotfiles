@@ -36,6 +36,7 @@ FALLBACK_FILE="$PWD/README.md"
 # Always bind any directory in the XDG Base Directories
 DOTFILES=(
     nvim
+    neovim
     zsh
     antidote
 )
