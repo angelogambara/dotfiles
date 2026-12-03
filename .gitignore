@@ -24,6 +24,7 @@
 .config/pupgui
 .config/rclone
 .config/xarchiver
+.config/xfce4
 
 # Currently migrating
 .config/nvim
